@@ -1,0 +1,36 @@
+name: 🐞 Something's wrong
+description: Report a problem with the map or this hub page.
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where?
+      options:
+        - The map (pixelcity.win)
+        - This hub page / promo kit
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: Link to the place
+      description: Use the map's share button and paste the link, if you can.
+  - type: input
+    id: device
+    attributes:
+      label: Device and browser
+      placeholder: e.g. iPhone 15, Safari / Windows laptop, Chrome
+    validations:
+      required: true
+  - type: textarea
+    id: shot
+    attributes:
+      label: Screenshot
+      description: Drag an image in here. Please make sure it doesn't show anything private.

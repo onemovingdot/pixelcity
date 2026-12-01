@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pixel City Hub</title>
+<meta name="description" content="Community hub for Pixel City: promo kit, games, ideas board and how to build on it.">
+<meta property="og:title" content="Pixel City Hub">
+<meta property="og:description" content="Birmingham as a living pixel-art city. Grab the promo clips, share ideas, build plugins and games.">
+<meta property="og:image" content="https://onemovingdot.github.io/pixelcity/assets/hero.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Crect width='8' height='8' fill='%231e1b2e'/%3E%3Crect x='1' y='3' width='2' height='4' fill='%23f4b942'/%3E%3Crect x='4' y='1' width='3' height='6' fill='%23e8e1cf'/%3E%3Crect x='5' y='2' width='1' height='1' fill='%23d7263d'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6efdf; --paper:#fffaf0; --ink:#1e1b2e; --muted:#5d5870; --line:#1e1b2e;
+  --red:#d7263d; --gold:#f4b942; --green:#2f8f4e; --blue:#2b6cb0; --chip:#efe6d0;
+  --shadow:4px 4px 0 var(--line);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#15131f; --paper:#211e2f; --ink:#f3ecdc; --muted:#a9a3bb; --line:#000;
+    --chip:#2c2840; --blue:#6aa7ec; --green:#55c27b;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#15131f; --paper:#211e2f; --ink:#f3ecdc; --muted:#a9a3bb; --line:#000;
+  --chip:#2c2840; --blue:#6aa7ec; --green:#55c27b;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,Segoe UI,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--blue)}
+img,video{display:block;max-width:100%}
+.px{font-family:"Press Start 2P",monospace;letter-spacing:.02em;line-height:1.5}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+
+/* nav */
+nav.top{position:sticky;top:0;z-index:20;background:var(--ink);color:var(--bg)}
+nav.top .wrap{display:flex;align-items:center;gap:18px;height:52px;overflow-x:auto;scrollbar-width:none}
+nav.top .wrap::-webkit-scrollbar{display:none}
+nav.top a{color:var(--bg);text-decoration:none;white-space:nowrap;font-size:14px;opacity:.85}
+nav.top a:hover{opacity:1;text-decoration:underline}
+nav.top .brand{font-family:"Press Start 2P";font-size:11px;opacity:1;margin-right:auto;color:var(--gold)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) nav.top{background:#0c0b12}}
+:root[data-theme="dark"] nav.top{background:#0c0b12}
+
+/* hero */
+header.hero{position:relative;overflow:hidden;border-bottom:4px solid var(--line);background:#1e1b2e}
+header.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55;image-rendering:pixelated}
+header.hero .inner{position:relative;padding:72px 16px 64px;max-width:1120px;margin:0 auto;color:#fffaf0}
+header.hero h1{font-size:clamp(26px,6vw,52px);margin:0 0 18px;text-shadow:4px 4px 0 #000}
+header.hero h1 span{color:var(--gold)}
+header.hero p.lead{font-size:clamp(16px,2.3vw,20px);max-width:620px;margin:0 0 28px;text-shadow:0 2px 8px #000}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 16px;border:3px solid var(--line);background:var(--paper);color:var(--ink);text-decoration:none;font-weight:700;box-shadow:var(--shadow);cursor:pointer;font-size:15px;transition:transform .08s,box-shadow .08s}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--line)}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--line)}
+.btn.red{background:var(--red);color:#fff}
+.btn.gold{background:var(--gold);color:#1e1b2e}
+.btn.sm{padding:7px 10px;font-size:13px;border-width:2px;box-shadow:3px 3px 0 var(--line)}
+.live{display:inline-block;background:var(--red);color:#fff;font:10px "Press Start 2P";padding:5px 7px;vertical-align:middle}
+
+/* sections */
+section{padding:64px 0 24px;scroll-margin-top:52px}
+section h2{font-family:"Press Start 2P";font-size:clamp(18px,3vw,26px);margin:0 0 10px}
+section h2 .ic{display:inline-block;width:1.2em}
+.sub{color:var(--muted);max-width:720px;margin:0 0 28px;font-size:17px}
+.card{background:var(--paper);border:3px solid var(--line);box-shadow:var(--shadow)}
+.grid{display:grid;gap:22px}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+#clips{grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+
+/* tabs */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 22px}
+.tab{font:11px "Press Start 2P";padding:10px 12px;border:3px solid var(--line);background:var(--chip);color:var(--ink);cursor:pointer}
+.tab[aria-selected="true"]{background:var(--ink);color:var(--bg)}
+.panel[hidden]{display:none}
+
+/* clip cards */
+.clip .media{position:relative;aspect-ratio:16/9;background:#000;border-bottom:3px solid var(--line);cursor:pointer}
+.clip .media img,.clip .media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.clip .media video{opacity:0;transition:opacity .2s}
+.clip .media.playing video{opacity:1}
+.clip .day{position:absolute;left:8px;top:8px;background:var(--gold);color:#1e1b2e;font:9px "Press Start 2P";padding:5px 6px;border:2px solid #1e1b2e}
+.clip .dur{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.75);color:#fff;font-size:12px;padding:2px 6px}
+.clip .body{padding:14px 14px 16px}
+.clip h3{margin:0 0 4px;font-size:17px}
+.clip .why{color:var(--muted);font-size:14px;margin:0 0 12px;min-height:1.2em}
+.clip .row{display:flex;flex-wrap:wrap;gap:8px}
+.clip.today{outline:4px solid var(--red);outline-offset:3px}
+.clip.today .day{background:var(--red);color:#fff;border-color:#fff}
+details.cap{margin-top:12px}
+details.cap summary{cursor:pointer;font-size:14px;color:var(--muted)}
+pre.copy{white-space:pre-wrap;word-break:break-word;background:var(--chip);border:2px solid var(--line);padding:12px;margin:10px 0 0;font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;max-height:320px;overflow:auto}
+
+/* posts */
+.post h3{margin:0 0 6px;font-family:"Press Start 2P";font-size:13px}
+.post .note{color:var(--muted);font-size:14px;margin:0 0 6px}
+.post .item{position:relative}
+.post .item .btn{position:absolute;top:8px;right:8px}
+.post pre.copy{padding-right:80px}
+
+/* games */
+.game{padding:18px}
+.game .tag{font:9px "Press Start 2P";display:inline-block;padding:5px 6px;border:2px solid var(--line);margin-bottom:10px}
+.game .tag.on{background:var(--green);color:#fff}
+.game .tag.soon{background:var(--gold);color:#1e1b2e}
+.game .tag.you{background:var(--chip)}
+.game h3{margin:0 0 6px;font-size:18px}
+.game p{margin:0 0 12px;color:var(--muted);font-size:15px}
+
+/* ideas */
+.ideas{padding:18px}
+.idea{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:2px dashed var(--chip)}
+.idea:last-child{border-bottom:0}
+.idea .votes{min-width:52px;text-align:center;font:10px "Press Start 2P";background:var(--chip);border:2px solid var(--line);padding:8px 4px}
+.idea a{font-weight:600;text-decoration:none;color:var(--ink)}
+.idea a:hover{text-decoration:underline}
+.idea small{display:block;color:var(--muted)}
+.empty{color:var(--muted)}
+
+/* build */
+.build{padding:18px}
+.build h3{margin:0 0 6px;font-size:18px}
+.build p{margin:0 0 10px;color:var(--muted);font-size:15px}
+table.data{width:100%;border-collapse:collapse;font-size:14px}
+table.data th,table.data td{text-align:left;padding:8px 10px;border-bottom:2px solid var(--chip);vertical-align:top}
+table.data th{font:9px "Press Start 2P";color:var(--muted)}
+.tablewrap{overflow-x:auto}
+.rules li{margin:6px 0}
+.callout{border-left:6px solid var(--gold);padding:12px 14px;background:var(--paper);margin:20px 0;font-size:15px}
+footer{margin-top:60px;background:var(--ink);color:var(--bg);padding:32px 0 40px;font-size:14px}
+footer a{color:var(--gold)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-between}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border:3px solid var(--gold);font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:50}
+.toast.show{opacity:1}
+.theme{background:none;border:0;color:var(--bg);cursor:pointer;font-size:16px;padding:4px}
+@media (prefers-reduced-motion: reduce){header.hero video{display:none}.btn{transition:none}}
+</style>
+</head>
+<body>
+<nav class="top" aria-label="Sections">
+  <div class="wrap">
+    <a class="brand" href="#top">PIXEL CITY</a>
+    <a href="#promo">Promo kit</a>
+    <a href="#games">Games</a>
+    <a href="#ideas">Ideas board</a>
+    <a href="#build">Build on it</a>
+    <a href="https://pixelcity.win/bham/?src=github">Play ↗</a>
+    <button class="theme" id="theme" aria-label="Switch light or dark">◐</button>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <video autoplay muted loop playsinline poster="assets/hero.jpg" src="assets/hero.mp4"></video>
+  <div class="inner">
+    <h1 class="px">PIXEL <span>CITY</span></h1>
+    <p class="lead">Birmingham as a living pixel-art city. Real buses, trams, trains and planes, a real traffic model, live weather and little games. Free, no login. This is its community hub: grab the promo kit, share ideas, and build things on top.</p>
+    <div class="btns">
+      <a class="btn red" href="https://pixelcity.win/bham/?src=github">▶ Play Birmingham</a>
+      <a class="btn gold" href="#promo">📣 Promo kit</a>
+      <a class="btn" href="#ideas">💡 Share an idea</a>
+      <a class="btn" href="#build">🛠 Build on it</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section id="promo">
+  <h2 class="px"><span class="ic">📣</span>Promo kit</h2>
+  <p class="sub">Help spread the word. Every clip comes in 16:9 (LinkedIn, X, YouTube) and 9:16 (Reels, TikTok, Shorts), with a caption ready to paste. Hover or tap a card to preview it.</p>
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" aria-selected="true" data-tab="clips">Daily clips</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="posts">Launch posts</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="basics">Basics</button>
+  </div>
+  <div class="panel" id="p-clips"><div class="grid g3" id="clips"><p class="empty">Loading clips…</p></div></div>
+  <div class="panel" id="p-posts" hidden><div class="grid g2" id="posts"><p class="empty">Loading posts…</p></div></div>
+  <div class="panel" id="p-basics" hidden>
+    <div class="grid g2">
+      <div class="card build">
+        <h3>The link</h3>
+        <p>Use <b>pixelcity.win/bham</b> everywhere. Add <code>?src=linkedin</code>, <code>?src=x</code> or <code>?src=ig</code> to see which post brought people in.</p>
+        <button class="btn sm" data-copy="https://pixelcity.win/bham">Copy link</button>
+      </div>
+      <div class="card build">
+        <h3>Hashtags</h3>
+        <p id="tags">#Birmingham #Brum #WestMidlands #PixelArt #OpenData #DigitalTwin #TransportPlanning</p>
+        <button class="btn sm" data-copy-from="tags">Copy hashtags</button>
+      </div>
+      <div class="card build">
+        <h3>Keep it honest</h3>
+        <ul class="rules" id="honest"><li>Loading…</li></ul>
+      </div>
+      <div class="card build">
+        <h3>Using the clips</h3>
+        <p>Share them unedited to talk about Pixel City, with a link back. Please don't re-cut the map imagery into other products. Full terms are in <a href="LICENSE-CONTENT.md">LICENSE-CONTENT.md</a>.</p>
+        <p>Spotted a typo or a better caption? <a href="https://github.com/onemovingdot/pixelcity/edit/main/promo/posting-plan.md">Edit the plan on GitHub</a> and open a pull request.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="games">
+  <h2 class="px"><span class="ic">🎮</span>Games</h2>
+  <p class="sub">Small games already live on the map, a few on the way, and room for yours.</p>
+  <div class="grid g3">
+    <div class="card game"><span class="tag on">LIVE</span><h3>✈️ Fly a plane</h3><p>Tour the city centre and pop 11 landmark balloons, solo or in a live race against other pilots.</p><a class="btn sm" href="https://pixelcity.win/bham/?src=github">Play</a></div>
+    <div class="card game"><span class="tag on">LIVE</span><h3>🎅 Secret Santa</h3><p>12 presents hidden around the West Midlands. Read the clue, follow the hot/cold meter, beat the clock.</p><a class="btn sm" href="https://pixelcity.win/bham/?src=github">Play</a></div>
+    <div class="card game"><span class="tag on">LIVE</span><h3>📅 Advent calendar</h3><p>A new pixel surprise every day until Christmas, each one a bauble for your tree.</p><a class="btn sm" href="https://pixelcity.win/bham/?src=github">Open today's door</a></div>
+    <div class="card game"><span class="tag on">LIVE</span><h3>🏆 Leaderboards</h3><p>Top Santa helpers, fastest pilots and best balloon poppers. Pick a name, no sign-up.</p><a class="btn sm" href="https://pixelcity.win/bham/?src=github">See the boards</a></div>
+    <div class="card game"><span class="tag soon">SOON</span><h3>🔍 Spot the Brummies</h3><p>Twelve local characters hiding in the pixels. Find them all for your spotter's book.</p></div>
+    <div class="card game"><span class="tag soon">SOON</span><h3>🏁 Plan a trip &amp; race</h3><p>Car vs bus vs bike vs walking across the city, then ride along in pixels.</p></div>
+    <div class="card game"><span class="tag you">YOUR IDEA</span><h3>🕹 Pitch a game</h3><p>A traffic-jam puzzle, a bus driver shift, a canal boat race? Tell us, or build it yourself.</p><a class="btn sm gold" href="https://github.com/onemovingdot/pixelcity/issues/new?template=idea.yml&amp;labels=idea,game">Pitch a game</a></div>
+  </div>
+</section>
+
+<section id="ideas">
+  <h2 class="px"><span class="ic">💡</span>Ideas board</h2>
+  <p class="sub">What should Pixel City do next? Post an idea, give the ones you like a 👍, and the most wanted rise to the top. Bugs and questions are welcome too.</p>
+  <div class="grid g2">
+    <div class="card ideas">
+      <h3 style="margin:0 0 8px">Most wanted right now</h3>
+      <div id="ideaList"><p class="empty">Loading ideas from GitHub…</p></div>
+    </div>
+    <div class="card build">
+      <h3>Join in</h3>
+      <p>All you need is a free GitHub account.</p>
+      <div class="btns" style="flex-direction:column;align-items:flex-start">
+        <a class="btn gold" href="https://github.com/onemovingdot/pixelcity/issues/new?template=idea.yml">💡 Post an idea</a>
+        <a class="btn" href="https://github.com/onemovingdot/pixelcity/issues?q=is%3Aissue+is%3Aopen+label%3Aidea+sort%3Areactions-%2B1-desc">👍 Vote on ideas</a>
+        <a class="btn" href="https://github.com/onemovingdot/pixelcity/issues/new?template=bug.yml">🐞 Report a problem</a>
+        <a class="btn" href="https://github.com/onemovingdot/pixelcity/discussions">💬 Chat, questions and show-and-tell</a>
+        <a class="btn" href="https://github.com/onemovingdot/pixelcity/edit/main/index.html">✏️ Improve this page</a>
+      </div>
+      <p style="margin-top:14px">No GitHub account? Use the feedback flag on the map instead.</p>
+    </div>
+  </div>
+</section>
+
+<section id="build">
+  <h2 class="px"><span class="ic">🛠</span>Build on it</h2>
+  <p class="sub">Plugins, Mac apps, games, data mash-ups: if you want to make something with Pixel City, start here. Tell us what you're planning first so we can help and avoid two people building the same thing.</p>
+  <div class="grid g3">
+    <div class="card build"><h3>🧩 Plugins &amp; layers</h3><p>A new layer on the map: roadworks, air quality, bike hire, events. Propose it, and we'll agree how it plugs in.</p><a class="btn sm gold" href="https://github.com/onemovingdot/pixelcity/issues/new?template=plugin.yml">Propose a plugin</a></div>
+    <div class="card build"><h3>🍎 Mac &amp; desktop apps</h3><p>A menu-bar "next bus" pixel widget, a city-window screensaver, a wallpaper that follows the weather. Open data makes most of these possible today.</p><a class="btn sm" href="https://github.com/onemovingdot/pixelcity/issues/new?template=plugin.yml&amp;labels=plugin,app">Propose an app</a></div>
+    <div class="card build"><h3>🕹 Games</h3><p>Games that live on the map or use its data. Start with a pitch on the ideas board.</p><a class="btn sm" href="https://github.com/onemovingdot/pixelcity/issues/new?template=idea.yml&amp;labels=idea,game">Pitch a game</a></div>
+  </div>
+
+  <h3 style="margin:36px 0 10px">Open data you can use directly</h3>
+  <p class="sub" style="margin-bottom:14px">These are the public sources behind the live layers. They're free; most need your own key (sign up yourself, never ask for ours).</p>
+  <div class="card tablewrap">
+    <table class="data">
+      <thead><tr><th>What</th><th>Source</th><th>Key?</th></tr></thead>
+      <tbody>
+        <tr><td>Live bus positions, bus timetables</td><td><a href="https://www.bus-data.dft.gov.uk/">Bus Open Data Service (BODS)</a></td><td>Free key</td></tr>
+        <tr><td>Metro tram delays</td><td><a href="https://api-portal.tfwm.org.uk/">Transport for West Midlands API</a></td><td>Free key</td></tr>
+        <tr><td>Train departures</td><td><a href="https://www.nationalrail.co.uk/developers/">National Rail Darwin data feeds</a></td><td>Free key</td></tr>
+        <tr><td>Planes around BHX</td><td><a href="https://www.adsb.lol/">adsb.lol</a> (open ADS-B)</td><td>No</td></tr>
+        <tr><td>Weather</td><td><a href="https://open-meteo.com/">Open-Meteo</a></td><td>No</td></tr>
+        <tr><td>Roads, places, stops</td><td><a href="https://www.openstreetmap.org/">OpenStreetMap</a></td><td>No</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout"><b>What isn't open (yet):</b> the pixel basemap and the traffic-model replay are not available for reuse, and there is no public API for the map itself. If your idea needs one, say so in your proposal. The most-asked-for hooks will be the first to get built. See <a href="docs/build-on-it.md">Build on it</a> and <a href="CONTRIBUTING.md">CONTRIBUTING</a>.</div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><span class="px" style="font-size:11px;color:var(--gold)">PIXEL CITY</span><br>Made by one moving dot. Not affiliated with any transport operator or council.</div>
+    <div><a href="https://pixelcity.win/bham/?src=github">Play</a> · <a href="https://github.com/onemovingdot/pixelcity">GitHub</a> · <a href="CONTRIBUTING.md">Contribute</a> · <a href="LICENSE-CONTENT.md">Licences</a> · <a href="https://ko-fi.com/onemovingdot">Buy me a coffee</a></div>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const REPO = 'onemovingdot/pixelcity';
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* theme toggle (remembered per browser) */
+(function(){
+  let t=null; try{t=localStorage.getItem('pc-theme')}catch(e){}
+  if(t) document.documentElement.dataset.theme=t;
+  $('#theme').onclick=()=>{
+    const dark = document.documentElement.dataset.theme ? document.documentElement.dataset.theme==='dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    const n = dark?'light':'dark'; document.documentElement.dataset.theme=n;
+    try{localStorage.setItem('pc-theme',n)}catch(e){}
+  };
+})();
+
+/* tabs */
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected', x===b));
+  document.querySelectorAll('.panel').forEach(p=>p.hidden = p.id!=='p-'+b.dataset.tab);
+});
+
+/* copy */
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),1600)}
+async function copy(text){
+  try{await navigator.clipboard.writeText(text)}catch(e){
+    const a=document.createElement('textarea');a.value=text;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();
+  }
+  toast('Copied ✓');
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-copy],[data-copy-from]'); if(!b) return;
+  copy(b.dataset.copy ?? document.getElementById(b.dataset.copyFrom).textContent.trim());
+});
+
+/* parse posting-plan.md */
+function parsePlan(md){
+  const rows=[], caps={}, honest=[];
+  for(const line of md.split('\n')){
+    const m=line.match(/^\|\s*(\d+)\s*\|\s*([^|]+?)\s*\|\s*`(\w+)`[^|]*\|\s*([^|]*?)\s*\|/);
+    if(m) rows.push({day:+m[1],date:m[2],id:m[3],why:m[4]});
+  }
+  const re=/\*\*Day\s+(\d+)[^*]*\*\*\s*\n```[^\n]*\n([\s\S]*?)```/g; let m;
+  while((m=re.exec(md))) caps[m[1]]=m[2].trim();
+  const h=md.split(/^## Things to keep honest/m)[1];
+  if(h) h.split('\n').forEach(l=>{const x=l.match(/^-\s+(.*)/); if(x) honest.push(x[1])});
+  return {rows,caps,honest};
+}
+function parsePosts(md){
+  const out=[]; const parts=md.split(/^## /m).slice(1);
+  for(const p of parts){
+    const title=p.split('\n')[0].trim();
+    const body=p.slice(title.length);
+    const note=(body.trim().split('\n\n')[0]||'');
+    const blocks=[...body.matchAll(/```[^\n]*\n([\s\S]*?)```/g)].map(x=>x[1].trim());
+    out.push({title,note:note.startsWith('```')?'':note,blocks});
+  }
+  return out;
+}
+function md2(s){return esc(s).replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>')}
+
+/* is a plan date today (UK)? */
+function isToday(dateStr){
+  const now=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/London'}));
+  const d=new Date(dateStr.replace(/^\w+\s+/,'')+' '+now.getFullYear());
+  return !isNaN(d) && d.getDate()===now.getDate() && d.getMonth()===now.getMonth();
+}
+
+async function load(){
+  const [clipsRes, planRes, postsRes] = await Promise.allSettled([
+    fetch('data/clips.json').then(r=>r.json()),
+    fetch('promo/posting-plan.md').then(r=>r.text()),
+    fetch('promo/launch-posts.md').then(r=>r.text()),
+  ]);
+  if(clipsRes.status!=='fulfilled'){ $('#clips').innerHTML='<p class="empty">Could not load the clips list.</p>'; return; }
+  const {release, clips} = clipsRes.value;
+  const byId = Object.fromEntries(clips.map(c=>[c.id,c]));
+  const dl = f => `https://github.com/${REPO}/releases/download/${release}/${f}`;
+  const plan = planRes.status==='fulfilled' ? parsePlan(planRes.value) : {rows:[],caps:{},honest:[]};
+
+  const order = plan.rows.length ? plan.rows : clips.filter(c=>c.id!=='promo').map((c,i)=>({day:i,date:'',id:c.id,why:''}));
+  const cards = order.filter(r=>byId[r.id]).map(r=>({...r, clip:byId[r.id], cap:plan.caps[r.day]||''}));
+  if(byId.promo) cards.push({day:null,date:'Launch',id:'promo',why:'The original 64-second launch video.',clip:byId.promo,cap:''});
+
+  $('#clips').innerHTML = cards.map((c,i)=>{
+    const h=c.clip.files['16x9'], v=c.clip.files['9x16'];
+    const today = c.date && isToday(c.date);
+    return `<article class="card clip${today?' today':''}">
+      <div class="media" data-i="${i}" tabindex="0" aria-label="Preview ${esc(c.clip.title)}">
+        <img loading="lazy" src="${c.clip.thumb}" alt="">
+        <video muted loop playsinline preload="none" data-src="${c.clip.preview}"></video>
+        <span class="day">${c.day===null?'LAUNCH':(today?'TODAY · ':'')+'DAY '+c.day}</span>
+        <span class="dur">${h.seconds}s</span>
+      </div>
+      <div class="body">
+        <h3>${esc(c.clip.title)}</h3>
+        <p class="why">${esc(c.date)}${c.why?' · '+esc(c.why):''}</p>
+        <div class="row">
+          <a class="btn sm" href="${dl(h.name)}" title="${h.mb} MB">⬇ 16:9</a>
+          <a class="btn sm" href="${dl(v.name)}" title="${v.mb} MB">⬇ 9:16</a>
+          ${c.cap?`<button class="btn sm gold" data-copy-from="cap${i}">Copy caption</button>`:''}
+        </div>
+        ${c.cap?`<details class="cap"><summary>Show caption</summary><pre class="copy" id="cap${i}">${esc(c.cap)}</pre></details>`:''}
+      </div></article>`;
+  }).join('');
+
+  // hover / tap previews
+  document.querySelectorAll('.clip .media').forEach(m=>{
+    const v=m.querySelector('video');
+    const play=()=>{ if(!v.src) v.src=v.dataset.src; m.classList.add('playing'); v.play().catch(()=>{}); };
+    const stop=()=>{ m.classList.remove('playing'); v.pause(); };
+    m.addEventListener('mouseenter',play); m.addEventListener('mouseleave',stop);
+    m.addEventListener('focus',play); m.addEventListener('blur',stop);
+    m.addEventListener('click',()=> m.classList.contains('playing')?stop():play());
+  });
+  const t=document.querySelector('.clip.today'); if(t) $('#clips').prepend(t);
+
+  if(plan.honest.length) $('#honest').innerHTML = plan.honest.map(x=>`<li>${md2(x)}</li>`).join('');
+
+  if(postsRes.status==='fulfilled'){
+    const posts=parsePosts(postsRes.value); let k=0;
+    $('#posts').innerHTML = posts.map(p=>`<div class="card build post"><h3>${esc(p.title)}</h3>${p.note?`<p class="note">${md2(p.note)}</p>`:''}
+      ${p.blocks.map(b=>{const id='post'+(k++);return `<div class="item"><pre class="copy" id="${id}">${esc(b)}</pre><button class="btn sm gold" data-copy-from="${id}">Copy</button></div>`}).join('')}</div>`).join('');
+  }
+}
+
+/* top ideas from GitHub (public search API, no key) */
+async function ideas(){
+  const el=$('#ideaList');
+  try{
+    const q=encodeURIComponent(`repo:${REPO} is:issue is:open label:idea`);
+    const r=await fetch(`https://api.github.com/search/issues?q=${q}&sort=reactions-%2B1&order=desc&per_page=6`,{headers:{Accept:'application/vnd.github+json'}});
+    if(!r.ok) throw new Error(r.status);
+    const j=await r.json();
+    if(!j.items.length){ el.innerHTML='<p class="empty">No ideas yet. Be the first!</p>'; return; }
+    el.innerHTML=j.items.map(i=>`<div class="idea"><div class="votes">👍<br>${i.reactions?.['+1']??0}</div><div><a href="${i.html_url}">${esc(i.title)}</a><small>#${i.number} · ${i.comments} comment${i.comments===1?'':'s'}</small></div></div>`).join('');
+  }catch(e){
+    el.innerHTML=`<p class="empty">Couldn't load the list just now. <a href="https://github.com/${REPO}/issues?q=is%3Aissue+is%3Aopen+label%3Aidea+sort%3Areactions-%2B1-desc">See all ideas on GitHub</a>.</p>`;
+  }
+}
+load(); ideas();
+</script>
+</body>
+</html>

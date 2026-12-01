@@ -1,0 +1,11 @@
+# never commit secrets
+.env
+.env.*
+secrets/
+*.key
+*.pem
+# keep full videos out of git (use Releases)
+*.mov
+/videos/
+.DS_Store
+node_modules/

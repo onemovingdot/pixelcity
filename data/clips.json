@@ -1,0 +1,347 @@
+{
+ "release": "promo-2026",
+ "clips": [
+  {
+   "id": "hero",
+   "title": "Everything live, in 70 seconds",
+   "thumb": "assets/thumbs/hero.jpg",
+   "preview": "assets/previews/hero.mp4",
+   "files": {
+    "16x9": {
+     "name": "hero_16x9.mp4",
+     "seconds": 70,
+     "mb": 82.9
+    },
+    "9x16": {
+     "name": "hero_9x16.mp4",
+     "seconds": 67,
+     "mb": 76.1
+    }
+   }
+  },
+  {
+   "id": "livebus",
+   "title": "Every bus, live",
+   "thumb": "assets/thumbs/livebus.jpg",
+   "preview": "assets/previews/livebus.mp4",
+   "files": {
+    "16x9": {
+     "name": "livebus_16x9.mp4",
+     "seconds": 13,
+     "mb": 10.1
+    },
+    "9x16": {
+     "name": "livebus_9x16.mp4",
+     "seconds": 12,
+     "mb": 11.0
+    }
+   }
+  },
+  {
+   "id": "livetram",
+   "title": "Metro trams with real delays",
+   "thumb": "assets/thumbs/livetram.jpg",
+   "preview": "assets/previews/livetram.mp4",
+   "files": {
+    "16x9": {
+     "name": "livetram_16x9.mp4",
+     "seconds": 18,
+     "mb": 13.8
+    },
+    "9x16": {
+     "name": "livetram_9x16.mp4",
+     "seconds": 16,
+     "mb": 19.4
+    }
+   }
+  },
+  {
+   "id": "advent",
+   "title": "Advent calendar",
+   "thumb": "assets/thumbs/advent.jpg",
+   "preview": "assets/previews/advent.mp4",
+   "files": {
+    "16x9": {
+     "name": "advent_16x9.mp4",
+     "seconds": 14,
+     "mb": 9.7
+    },
+    "9x16": {
+     "name": "advent_9x16.mp4",
+     "seconds": 12,
+     "mb": 8.3
+    }
+   }
+  },
+  {
+   "id": "livetrain",
+   "title": "Every train, live",
+   "thumb": "assets/thumbs/livetrain.jpg",
+   "preview": "assets/previews/livetrain.mp4",
+   "files": {
+    "16x9": {
+     "name": "livetrain_16x9.mp4",
+     "seconds": 13,
+     "mb": 24.5
+    },
+    "9x16": {
+     "name": "livetrain_9x16.mp4",
+     "seconds": 14,
+     "mb": 24.7
+    }
+   }
+  },
+  {
+   "id": "santa",
+   "title": "Secret Santa hunt",
+   "thumb": "assets/thumbs/santa.jpg",
+   "preview": "assets/previews/santa.mp4",
+   "files": {
+    "16x9": {
+     "name": "santa_16x9.mp4",
+     "seconds": 18,
+     "mb": 21.5
+    },
+    "9x16": {
+     "name": "santa_9x16.mp4",
+     "seconds": 17,
+     "mb": 17.4
+    }
+   }
+  },
+  {
+   "id": "xmasnight",
+   "title": "Christmas lights after dark",
+   "thumb": "assets/thumbs/xmasnight.jpg",
+   "preview": "assets/previews/xmasnight.mp4",
+   "files": {
+    "16x9": {
+     "name": "xmasnight_16x9.mp4",
+     "seconds": 14,
+     "mb": 20.9
+    },
+    "9x16": {
+     "name": "xmasnight_9x16.mp4",
+     "seconds": 14,
+     "mb": 18.0
+    }
+   }
+  },
+  {
+   "id": "liveplane",
+   "title": "Real flights at BHX",
+   "thumb": "assets/thumbs/liveplane.jpg",
+   "preview": "assets/previews/liveplane.mp4",
+   "files": {
+    "16x9": {
+     "name": "liveplane_16x9.mp4",
+     "seconds": 16,
+     "mb": 28.4
+    },
+    "9x16": {
+     "name": "liveplane_9x16.mp4",
+     "seconds": 15,
+     "mb": 24.3
+    }
+   }
+  },
+  {
+   "id": "postcard",
+   "title": "Pixel postcards",
+   "thumb": "assets/thumbs/postcard.jpg",
+   "preview": "assets/previews/postcard.mp4",
+   "files": {
+    "16x9": {
+     "name": "postcard_16x9.mp4",
+     "seconds": 28,
+     "mb": 11.1
+    },
+    "9x16": {
+     "name": "postcard_9x16.mp4",
+     "seconds": 22,
+     "mb": 10.3
+    }
+   }
+  },
+  {
+   "id": "traffic",
+   "title": "The traffic model",
+   "thumb": "assets/thumbs/traffic.jpg",
+   "preview": "assets/previews/traffic.mp4",
+   "files": {
+    "16x9": {
+     "name": "traffic_16x9.mp4",
+     "seconds": 20,
+     "mb": 26.5
+    },
+    "9x16": {
+     "name": "traffic_9x16.mp4",
+     "seconds": 19,
+     "mb": 29.8
+    }
+   }
+  },
+  {
+   "id": "stickers",
+   "title": "Stickers on the map",
+   "thumb": "assets/thumbs/stickers.jpg",
+   "preview": "assets/previews/stickers.mp4",
+   "files": {
+    "16x9": {
+     "name": "stickers_16x9.mp4",
+     "seconds": 17,
+     "mb": 10.7
+    },
+    "9x16": {
+     "name": "stickers_9x16.mp4",
+     "seconds": 15,
+     "mb": 8.7
+    }
+   }
+  },
+  {
+   "id": "festive",
+   "title": "Boats, ice rink and big wheel",
+   "thumb": "assets/thumbs/festive.jpg",
+   "preview": "assets/previews/festive.mp4",
+   "files": {
+    "16x9": {
+     "name": "festive_16x9.mp4",
+     "seconds": 14,
+     "mb": 22.7
+    },
+    "9x16": {
+     "name": "festive_9x16.mp4",
+     "seconds": 14,
+     "mb": 16.0
+    }
+   }
+  },
+  {
+   "id": "planegame",
+   "title": "Fly a plane",
+   "thumb": "assets/thumbs/planegame.jpg",
+   "preview": "assets/previews/planegame.mp4",
+   "files": {
+    "16x9": {
+     "name": "planegame_16x9.mp4",
+     "seconds": 26,
+     "mb": 45.5
+    },
+    "9x16": {
+     "name": "planegame_9x16.mp4",
+     "seconds": 23,
+     "mb": 39.8
+    }
+   }
+  },
+  {
+   "id": "leaderboard",
+   "title": "Leaderboards",
+   "thumb": "assets/thumbs/leaderboard.jpg",
+   "preview": "assets/previews/leaderboard.mp4",
+   "files": {
+    "16x9": {
+     "name": "leaderboard_16x9.mp4",
+     "seconds": 16,
+     "mb": 10.3
+    },
+    "9x16": {
+     "name": "leaderboard_9x16.mp4",
+     "seconds": 15,
+     "mb": 11.0
+    }
+   }
+  },
+  {
+   "id": "chat",
+   "title": "Ask the map",
+   "thumb": "assets/thumbs/chat.jpg",
+   "preview": "assets/previews/chat.mp4",
+   "files": {
+    "16x9": {
+     "name": "chat_16x9.mp4",
+     "seconds": 16,
+     "mb": 15.8
+    },
+    "9x16": {
+     "name": "chat_9x16.mp4",
+     "seconds": 20,
+     "mb": 11.5
+    }
+   }
+  },
+  {
+   "id": "search",
+   "title": "Find your street",
+   "thumb": "assets/thumbs/search.jpg",
+   "preview": "assets/previews/search.mp4",
+   "files": {
+    "16x9": {
+     "name": "search_16x9.mp4",
+     "seconds": 14,
+     "mb": 13.7
+    },
+    "9x16": {
+     "name": "search_9x16.mp4",
+     "seconds": 18,
+     "mb": 10.5
+    }
+   }
+  },
+  {
+   "id": "weather",
+   "title": "Live weather",
+   "thumb": "assets/thumbs/weather.jpg",
+   "preview": "assets/previews/weather.mp4",
+   "files": {
+    "16x9": {
+     "name": "weather_16x9.mp4",
+     "seconds": 12,
+     "mb": 22.1
+    },
+    "9x16": {
+     "name": "weather_9x16.mp4",
+     "seconds": 12,
+     "mb": 22.7
+    }
+   }
+  },
+  {
+   "id": "santaroute",
+   "title": "Santa's route",
+   "thumb": "assets/thumbs/santaroute.jpg",
+   "preview": "assets/previews/santaroute.mp4",
+   "files": {
+    "16x9": {
+     "name": "santaroute_16x9.mp4",
+     "seconds": 17,
+     "mb": 16.5
+    },
+    "9x16": {
+     "name": "santaroute_9x16.mp4",
+     "seconds": 16,
+     "mb": 12.8
+    }
+   }
+  },
+  {
+   "id": "promo",
+   "title": "Launch video",
+   "thumb": "assets/thumbs/promo.jpg",
+   "preview": "assets/previews/promo.mp4",
+   "files": {
+    "16x9": {
+     "name": "pixel_birmingham_promo_16x9.mp4",
+     "seconds": 64,
+     "mb": 94.0
+    },
+    "9x16": {
+     "name": "pixel_birmingham_promo_9x16.mp4",
+     "seconds": 64,
+     "mb": 74.3
+    }
+   }
+  }
+ ]
+}

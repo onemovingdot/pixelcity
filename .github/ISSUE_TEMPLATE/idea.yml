@@ -1,0 +1,41 @@
+name: 💡 Idea
+description: Suggest a feature, a game, a layer or a new city. One idea per post.
+title: "Idea: "
+labels: ["idea"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks! Please check the [existing ideas](https://github.com/onemovingdot/pixelcity/issues?q=is%3Aissue+label%3Aidea) first and 👍 one if it's already there. The most 👍'd ideas rise to the top of the hub page.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of idea?
+      options:
+        - A new feature on the map
+        - A game
+        - A data layer (roadworks, air quality, events…)
+        - Another city
+        - Something for the promo kit
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: The idea
+      description: What would you see or do? A sketch or screenshot helps.
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why would it be good?
+      description: Who would use it, and when?
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Could you help?
+      options:
+        - label: I'd like to build this myself
+        - label: I can help test it

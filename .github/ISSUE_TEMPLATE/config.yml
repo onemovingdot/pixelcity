@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 💬 Questions, chat, show and tell
+    url: https://github.com/onemovingdot/pixelcity/discussions
+    about: Ask anything or show what you've made.
+  - name: 🗺️ Play Pixel Birmingham
+    url: https://pixelcity.win/bham/?src=github
+    about: The map itself. No GitHub account? Use the feedback flag on the map.

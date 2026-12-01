@@ -1,0 +1,14 @@
+title: "Made: "
+labels: ["show-and-tell"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What did you make?
+      description: A screenshot or short clip makes it much easier to enjoy.
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: Link (repo, app, post)

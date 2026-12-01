@@ -1,0 +1,48 @@
+name: 🧩 Plugin / app / game proposal
+description: Tell us what you'd like to build on top of Pixel City, before you build much.
+title: "Proposal: "
+labels: ["plugin"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please read [Build on it](https://github.com/onemovingdot/pixelcity/blob/main/docs/build-on-it.md) first. **Never paste API keys or tokens here.**
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What is it?
+      options:
+        - A layer or plugin on the map
+        - A Mac / desktop app
+        - A phone app
+        - A game
+        - A bot or widget
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What does it do?
+    validations:
+      required: true
+  - type: textarea
+    id: data
+    attributes:
+      label: What data or hooks does it need?
+      description: Which open data sources? Does it need anything from the map that doesn't exist yet?
+    validations:
+      required: true
+  - type: input
+    id: repo
+    attributes:
+      label: Your repo (if started)
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Ground rules
+      options:
+        - label: I'll use my own API keys and won't call Pixel City's private endpoints.
+          required: true
+        - label: I won't reuse the pixel map imagery outside the map itself.
+          required: true
