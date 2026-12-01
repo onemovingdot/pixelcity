@@ -1,0 +1,21 @@
+name: promo release
+# Creates the release page for a promo-* tag. Video files are attached to it afterwards.
+on:
+  push:
+    tags: ['promo-*']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view "$GITHUB_REF_NAME" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 && exit 0
+          gh release create "$GITHUB_REF_NAME" -R "$GITHUB_REPOSITORY" \
+            --title "Promo clips (${GITHUB_REF_NAME#promo-})" \
+            --notes "Daily teaser clips and the launch video for Pixel City, in 16:9 and 9:16. Captions and the posting plan are on the hub page: https://onemovingdot.github.io/pixelcity/#promo
+
+          You may share these clips unedited to talk about Pixel City, with a link to pixelcity.win. See LICENSE-CONTENT.md for the full terms."
