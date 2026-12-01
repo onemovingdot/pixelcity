@@ -15,11 +15,11 @@ jobs:
       - name: Create release
         env:
           GH_TOKEN: ${{ github.token }}
-          GITHUB_REF_NAME: ${{ inputs.tag }}
+          TAG: ${{ inputs.tag }}
         run: |
-          gh release view "$GITHUB_REF_NAME" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 && exit 0
-          gh release create "$GITHUB_REF_NAME" -R "$GITHUB_REPOSITORY" --target main \
-            --title "Promo clips (${GITHUB_REF_NAME#promo-})" \
+          gh release view "$TAG" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 && exit 0
+          gh release create "$TAG" -R "$GITHUB_REPOSITORY" --target main \
+            --title "Promo clips (${TAG#promo-})" \
             --notes "Daily teaser clips and the launch video for Pixel City, in 16:9 and 9:16. Captions and the posting plan are on the hub page: https://onemovingdot.github.io/pixelcity/#promo
 
           You may share these clips unedited to talk about Pixel City, with a link to pixelcity.win. See LICENSE-CONTENT.md for the full terms."
